@@ -10,16 +10,19 @@
 - Email: taherfarg50@gmail.com
 - WhatsApp / phone: +971 54 722 4740
 - GitHub: https://github.com/taherfarg
+- LinkedIn: https://www.linkedin.com/in/taher-farg-ai10
+- CV (PDF): https://www.taherfarg.com/taher-farg-cv.pdf
 - Photo: https://www.taherfarg.com/taher-farg-1x1.jpg
 - Status: open to AI engineering opportunities
 
 ## Current role
 
-AI Engineer & Full-Stack Developer at Pollux Motors, Dubai (April 2025 — present). Builds and
-maintains production systems for automotive import/export operations: website, vehicle listings,
-APIs, and internal tools; an AI customer-support chatbot connected to internal vehicle data;
-n8n automations for lead collection, qualification, follow-up, and booking; face-recognition and
-QR attendance tooling.
+AI Engineer at Pollux Motors, Dubai (April 2025 — present). Built AI lead discovery and
+qualification, support and booking automation with n8n for a sales operation that receives about
+3,000 leads per month, LLM-based car recognition, CRM and HR systems, and the company website,
+which reached up to 500,000 visits per month.
+
+Also founder of Doomra / Do Omra (doomra.com), an Arabic-first travel platform for planning Umrah.
 
 Previously: AI Engineer Intern at the Information Technology Institute (ITI), Fayoum, Egypt
 (September — November 2023).
@@ -27,13 +30,19 @@ Previously: AI Engineer Intern at the Information Technology Institute (ITI), Fa
 ## Projects
 
 - **AutoExport AI ERP / AutoSphere** — white-label, multi-tenant ERP for vehicle trading groups with inventory, CRM, quotations, finance, documents, reports, and permission-aware AI workflows. Next.js, TypeScript, Supabase, PostgreSQL, RLS.
+- **DealerAI OS** — sales platform for car dealers with a shared WhatsApp inbox, CRM, and an AI copilot that drafts replies. Next.js, FastAPI, PostgreSQL, pgvector. https://github.com/taherfarg/dealerai-os
+- **CargoPulse AI** — shipment tracking that extracts bills of lading, follows ETA changes, and raises explainable delay alerts. Next.js, Supabase, Gemini. https://github.com/taherfarg/AI-Shipment-Control-Tower
+- **ragmeter** — RAG evaluation toolkit that measures quality, cost, and latency and blocks a release when they get worse. Python, FastAPI, pytest. https://github.com/taherfarg/ragmeter
+- **LLM Gateway** — OpenAI-compatible gateway with semantic caching, model routing, budgets, and provider failover. FastAPI, Redis, pgvector. https://github.com/taherfarg/llm-gateway
+- **Arabic-First Retrieval System** — hybrid Arabic and English search with dialect rewriting; Recall@5 from 57% to 99% on a custom 100-question benchmark. Python, Qdrant, BM25. https://github.com/taherfarg/Arabic-First-Retrieval-System
+- **Document Intelligence Pipeline** — Arabic and English PDFs to validated data with per-field confidence and human review. Qwen2.5-VL, Surya OCR, Pydantic. https://github.com/taherfarg/document-intelligence-pipeline
 - **AI SmartChoice** — bilingual affiliate SaaS that scrapes Amazon products and generates AI verdicts, review summaries, pros/cons, scores, and price insights. Next.js 14, Supabase, Ollama, Python.
 - **Local AI Desktop Assistant** — voice-activated private agent with 100+ tools for PC control, file management, OCR screen reading, and safe system automation. Python, LangChain, Ollama, Docker.
 - **Enterprise RAG Support Chatbot** — production RAG chatbot over 768K+ support records with semantic search, source context, streaming, and multi-turn memory. LangChain, ChromaDB, Gradio.
 - **Gemini Subagents** — open-source manager-and-workers agent orchestration skill. https://github.com/taherfarg/claude-antigravity-subagents
 - **Arabic Legal Document OCR** — GPU-enabled OCR pipeline for scanned Arabic legal documents with PDF batching and bilingual prompts. PyTorch, CUDA, Gemma 3.
 - **Traffic Speed & Violation System** — real-time vehicle detection, tracking, perspective-based speed estimation, and automated violation capture. YOLOv8, OpenCV, ByteTrack, Flask.
-- **NeurAI Brain Tumor Detection** — MRI classification for glioma, meningioma, and pituitary tumors. TensorFlow, Flask.
+- **NeurAI Brain Tumor Detection** — MRI classification for glioma, meningioma, and pituitary tumors. YOLOv8, Flask.
 
 ## Skills
 
@@ -46,6 +55,8 @@ Automation: n8n, Git, Linux, Power BI, Playwright, Vitest.
 
 ## Certifications
 
+- Generative AI with Large Language Models — DeepLearning.AI (2026)
+- Machine Learning with Python — IBM (2026)
 - IBM Data Science Professional Certificate — IBM / Coursera
 - DeepLearning.AI TensorFlow Developer — DeepLearning.AI
 - Machine Learning Specialization — Stanford University & DeepLearning.AI

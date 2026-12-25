@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, Menu, X } from "lucide-react";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, Download, Menu, X } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Hls from "hls.js";
@@ -9,15 +9,24 @@ gsap.registerPlugin(ScrollTrigger);
 
 const VIDEO_SRC = "https://stream.mux.com/Aa02T7oM1wH5Mk5EEVDYhbZ1ChcdhRsS2m1NYyx4Ua1g.m3u8";
 
+const CV_URL = "/taher-farg-cv.pdf";
+const CV_FILENAME = "Taher_Farg_AI_Engineer_CV_2026.pdf";
+
 const projects = [
-  { title: "AutoExport AI ERP / AutoSphere", type: "Automotive SaaS ERP", description: "White-label, multi-tenant ERP for vehicle trading groups with inventory, CRM, quotations, finance, documents, reports, and permission-aware AI workflows.", tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "RLS", "AI Automation"], image: "/assets/project-autosphere.png" },
+  { title: "AutoExport AI ERP / AutoSphere", type: "Automotive SaaS ERP", description: "White-label, multi-tenant ERP for vehicle trading groups with inventory, CRM, quotations, finance, documents, reports, and permission-aware AI workflows.", tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "RLS", "AI Automation"], image: "/assets/project-autosphere.png", url: "https://github.com/taherfarg/AutoExport-AI-ERP" },
+  { title: "DealerAI OS", type: "Automotive Sales AI", description: "Sales platform for car dealers that brings WhatsApp conversations, customer records, pipelines, and tasks into one shared workspace. An AI copilot drafts replies from live inventory, and a salesperson sends them.", tags: ["Next.js", "FastAPI", "PostgreSQL", "pgvector", "WhatsApp API", "Gemini"], image: "/assets/project-dealerai-os.webp", url: "https://github.com/taherfarg/dealerai-os" },
+  { title: "CargoPulse AI", type: "Logistics Control Tower", description: "Shipment tracking platform that extracts data from bills of lading, follows containers and ETA changes, and raises explainable delay alerts. A person confirms every extraction.", tags: ["Next.js", "TypeScript", "Supabase", "Gemini", "OCR", "RLS"], image: "/assets/project-cargopulse.webp", url: "https://github.com/taherfarg/AI-Shipment-Control-Tower" },
+  { title: "ragmeter", type: "RAG Evaluation Toolkit", description: "Measures retrieval quality, faithfulness, cost, and latency, and blocks a release when any of them gets worse. Used to compare 11 chunking strategies on 200 SQuAD questions, raising Recall@5 from 44.9% to 86.5%.", tags: ["Python", "FastAPI", "pytest", "GitHub Actions", "LLM-as-judge"], image: "/assets/project-ragmeter.webp", url: "https://github.com/taherfarg/ragmeter" },
+  { title: "LLM Gateway", type: "LLM Infrastructure", description: "OpenAI-compatible gateway with exact and semantic caching, model routing by query complexity, team budgets, rate limits, and automatic provider failover. A guardrail rejects false cache matches.", tags: ["Python", "FastAPI", "Redis", "PostgreSQL", "pgvector", "Gemini"], image: "/assets/project-llm-gateway.webp", url: "https://github.com/taherfarg/llm-gateway" },
+  { title: "Arabic-First Retrieval System", type: "Arabic Search & RAG", description: "Hybrid Arabic and English search with text normalization and rewriting of Gulf, Egyptian, and Levantine dialects. Raised Recall@5 from 57% to 99% on a custom benchmark of 100 questions over 60 documents.", tags: ["Python", "Qdrant", "BM25", "Reranking", "FastAPI", "Docker"], image: "/assets/project-arabic-retrieval.webp", url: "https://github.com/taherfarg/Arabic-First-Retrieval-System" },
+  { title: "Document Intelligence Pipeline", type: "Structured Extraction", description: "Turns Arabic and English PDFs, digital or scanned, into validated data with a confidence score per field and a review screen for the doubtful ones. Runs fully local, with 99.5% field accuracy on 71 synthetic invoices.", tags: ["Python", "Qwen2.5-VL", "Surya OCR", "Ollama", "Pydantic", "FastAPI"], image: "/assets/project-document-intelligence.webp", url: "https://github.com/taherfarg/document-intelligence-pipeline" },
   { title: "AI SmartChoice", type: "AI Affiliate SaaS", description: "High-performance bilingual affiliate platform that scrapes Amazon products and uses AI to generate objective verdicts, review summaries, pros, cons, scores, price insights, and social content.", tags: ["Next.js 14", "TypeScript", "Supabase", "Ollama", "Python Scraping", "i18n"], image: "/assets/project-ai-smartchoice.png" },
-  { title: "Local AI Desktop Assistant", type: "Private Agentic AI", description: "Voice-activated local assistant with 100+ tools for PC control, file management, reminders, OCR screen reading, and safe system automation.", tags: ["Python", "LangChain", "Ollama", "Docker", "PyAutoGUI", "Speech"], image: "/assets/project-desktop-assistant.png" },
+  { title: "Local AI Desktop Assistant", type: "Private Agentic AI", description: "Voice-activated local assistant with 100+ tools for PC control, file management, reminders, OCR screen reading, and safe system automation.", tags: ["Python", "LangChain", "Ollama", "Docker", "PyAutoGUI", "Speech"], image: "/assets/project-desktop-assistant.png", url: "https://github.com/taherfarg/Bot-Advanced-AI-Assistant-for-PC-Control-User-Assistance" },
   { title: "Enterprise RAG Support Chatbot", type: "Customer Support AI", description: "Production-ready RAG chatbot built on 768K+ support records with semantic search, source context, streaming, feedback, and multi-turn memory.", tags: ["Python", "LangChain", "ChromaDB", "Ollama", "Gradio", "Docker"], image: "/assets/project-rag-chatbot.png" },
   { title: "Gemini Subagents", type: "Open-source Agent Orchestration", description: "Manager-and-workers orchestration skill for building higher-quality websites faster. A manager agent owns design direction and review while Gemini workers generate implementation in parallel.", tags: ["Claude Code", "Gemini CLI", "Antigravity", "Multi-agent", "Open Source"], image: "/assets/project-gemini-subagents.png", url: "https://github.com/taherfarg/claude-antigravity-subagents" },
-  { title: "Arabic Legal Document OCR", type: "Document Intelligence", description: "GPU-enabled OCR pipeline for scanned Arabic legal documents with PDF batching, bilingual prompts, preprocessing, and ordered text extraction.", tags: ["Python", "PyTorch", "CUDA", "Gemma 3", "OCR", "PDF Processing"], image: "/assets/project-arabic-ocr.png" },
-  { title: "Traffic Speed & Violation System", type: "Real-time Computer Vision", description: "Vehicle detection, tracking, perspective-based speed estimation, traffic analytics, and automated violation capture.", tags: ["Python", "YOLOv8", "OpenCV", "ByteTrack", "Flask"], image: "/assets/project-traffic-vision.png" },
-  { title: "NeurAI Brain Tumor Detection", type: "Healthcare AI", description: "Web-based MRI classification system for Glioma, Meningioma, and Pituitary tumors with visual predictions and confidence scores.", tags: ["TensorFlow", "Deep Learning", "Flask", "Medical Imaging"], image: "/assets/project-neurai.png" },
+  { title: "Arabic Legal Document OCR", type: "Document Intelligence", description: "GPU-enabled OCR pipeline for scanned Arabic legal documents with PDF batching, bilingual prompts, preprocessing, and ordered text extraction.", tags: ["Python", "PyTorch", "CUDA", "Gemma 3", "OCR", "PDF Processing"], image: "/assets/project-arabic-ocr.png", url: "https://github.com/taherfarg/OCR-ARABIC-DOCS" },
+  { title: "Traffic Speed & Violation System", type: "Real-time Computer Vision", description: "Vehicle detection, tracking, perspective-based speed estimation, traffic analytics, and automated violation capture.", tags: ["Python", "YOLOv8", "OpenCV", "ByteTrack", "Flask"], image: "/assets/project-traffic-vision.png", url: "https://github.com/taherfarg/Speed-Estimation-Using-YOLO" },
+  { title: "NeurAI Brain Tumor Detection", type: "Healthcare AI", description: "Web-based MRI classification system for Glioma, Meningioma, and Pituitary tumors with visual predictions and confidence scores.", tags: ["YOLOv8", "Deep Learning", "Flask", "Medical Imaging"], image: "/assets/project-neurai.png", url: "https://github.com/taherfarg/Brain_tumor_detection_using_yolo" },
 ];
 
 const skillGroups = [
@@ -30,11 +39,14 @@ const skillGroups = [
 ];
 
 const experience = [
-  { role: "AI Engineer & Full-Stack Developer", company: "Pollux Motors", location: "Dubai, UAE", date: "Apr 2025 — Present", points: ["Build and maintain production systems for automotive import/export operations, including the website, vehicle listings, APIs, and internal tools.", "Designed an AI customer-support chatbot connected to internal vehicle data for availability, specifications, and booking questions.", "Automated lead collection, qualification, follow-up, and booking workflows with n8n, Google Sheets, Gmail, and internal integrations.", "Developed face-recognition and QR attendance tooling plus AI-assisted vehicle marketing workflows."] },
-  { role: "AI Engineer Intern", company: "Information Technology Institute (ITI)", location: "Fayoum, Egypt", date: "Sep 2023 — Nov 2023", points: ["Built machine learning and deep learning models for classification and prediction using real-world datasets.", "Worked across preprocessing, feature engineering, model evaluation, visualization, medical image classification, and object detection.", "Presented practical AI demos covering model training, evaluation, and deployment fundamentals."] },
+  { role: "AI Engineer", company: "Pollux Motors", location: "Dubai, UAE", date: "Apr 2025 — Present", points: ["Built an AI lead discovery and recommendation system that researches prospects, qualifies inquiries, and ranks high-intent sales opportunities.", "Automated vehicle support, lead routing, follow-ups, and appointment booking with AI and n8n, for a sales operation that receives about 3,000 leads per month.", "Developed LLM-based car recognition that identifies a vehicle's make and model from an uploaded photo.", "Designed and delivered a CRM and sales operations system that brings customer data, vehicle inquiries, pipeline, bookings, and follow-ups into one place.", "Developed an HR platform for employee records, attendance, leave, salary advances, payroll, and role-based access across office and remote teams.", "Built and maintain the company website, deployed on Cloudflare, with multilingual vehicle listings, inquiry journeys, and API integrations; helped grow traffic to up to 500,000 visits per month."] },
+  { role: "Founder", company: "Doomra / Do Omra", location: "doomra.com", date: "Independent venture", points: ["Created and run an Arabic-first travel platform that helps users plan Umrah: flight and hotel comparison, visa guidance, and a trip cost calculator.", "Own the whole product: web platform, deployment on Vercel, planning content, and partner inquiry flows."] },
+  { role: "AI Engineer Intern", company: "Information Technology Institute (ITI)", location: "Fayoum, Egypt", date: "Sep 2023 — Nov 2023", points: ["Built and evaluated machine learning and computer vision experiments with Python, TensorFlow, and scikit-learn, including preprocessing, feature engineering, and model demos."] },
 ];
 
 const certifications = [
+  "Generative AI with Large Language Models — DeepLearning.AI (2026)",
+  "Machine Learning with Python — IBM (2026)",
   "IBM Data Science Professional Certificate — IBM / Coursera",
   "DeepLearning.AI TensorFlow Developer — DeepLearning.AI",
   "Machine Learning Specialization — DeepLearning.AI & Stanford University",
@@ -260,9 +272,10 @@ function About() {
           <div className="mb-8 grid grid-cols-2 gap-3">
             {[["Based in", "Dubai, UAE"], ["Focus", "Production AI"], ["Languages", "Arabic · English"], ["Status", "Open to opportunities"]].map(([label, value]) => <motion.div key={label} whileHover={{ y: -5, borderColor: "rgba(137,170,204,.65)" }} transition={{ duration: .25 }} className="rounded-2xl border border-stroke bg-surface/50 p-4"><p className="mb-2 text-[9px] uppercase tracking-[.2em] text-muted">{label}</p><p className="text-sm">{value}</p></motion.div>)}
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: .97 }} href="https://wa.me/971547224740" target="_blank" rel="noreferrer" className="gradient-border inline-flex justify-center rounded-full bg-text-primary px-7 py-3.5 text-sm text-bg">Chat on WhatsApp <ArrowUpRight className="ml-3 h-4 w-4" /></motion.a>
             <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: .97 }} href="mailto:taherfarg50@gmail.com" className="gradient-border inline-flex justify-center rounded-full bg-bg px-7 py-3.5 text-sm ring-1 ring-stroke">Email me <ArrowUpRight className="ml-3 h-4 w-4" /></motion.a>
+            <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: .97 }} href={CV_URL} download={CV_FILENAME} className="gradient-border inline-flex justify-center rounded-full bg-bg px-7 py-3.5 text-sm ring-1 ring-stroke">Download CV <Download className="ml-3 h-4 w-4" /></motion.a>
           </div>
         </div>
       </div>
@@ -270,7 +283,7 @@ function About() {
   );
 }
 
-function SectionHeader({ eyebrow, first, italic, description, action }: { eyebrow: string; first: string; italic: string; description: string; action: string }) {
+function SectionHeader({ eyebrow, first, italic, description, action, download }: { eyebrow: string; first: string; italic: string; description: string; action: string; download?: boolean }) {
   return (
     <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-100px" }} transition={{ duration: .9 }} className="mb-10 flex items-end justify-between md:mb-14">
       <div>
@@ -278,7 +291,9 @@ function SectionHeader({ eyebrow, first, italic, description, action }: { eyebro
         <h2 className="mb-4 text-4xl font-light tracking-[-.04em] md:text-6xl">{first} <span className="font-display italic">{italic}</span></h2>
         <p className="max-w-md text-sm leading-6 text-muted">{description}</p>
       </div>
-      <button className="gradient-border hidden rounded-full bg-bg px-6 py-3 text-xs ring-1 ring-stroke md:inline-flex">{action}<ArrowRight className="ml-4 h-4 w-4" /></button>
+      {download
+        ? <a href={CV_URL} download={CV_FILENAME} className="gradient-border hidden shrink-0 rounded-full bg-bg px-6 py-3 text-xs ring-1 ring-stroke md:inline-flex">{action}<Download className="ml-4 h-4 w-4" /></a>
+        : <button className="gradient-border hidden rounded-full bg-bg px-6 py-3 text-xs ring-1 ring-stroke md:inline-flex">{action}<ArrowRight className="ml-4 h-4 w-4" /></button>}
     </motion.div>
   );
 }
@@ -334,7 +349,7 @@ function Works() {
     <section id="work" ref={sectionRef} className="relative overflow-hidden bg-bg py-20 md:py-28">
       <div className="accent-gradient pointer-events-none absolute -right-48 top-1/4 h-96 w-96 rounded-full opacity-[.05] blur-[130px]" />
       <div className="mx-auto max-w-[1200px] px-6 md:px-10 lg:px-16">
-        <SectionHeader eyebrow="Complete project archive" first="Production" italic="AI projects" description="End-to-end AI products built across SaaS, automotive, customer support, agent orchestration, document processing, traffic analytics, and healthcare." action="8 featured systems" />
+        <SectionHeader eyebrow="Complete project archive" first="Production" italic="AI projects" description="End-to-end AI products built across SaaS, automotive, customer support, agent orchestration, document processing, traffic analytics, and healthcare." action={`${projects.length} featured systems`} />
         <div className="grid grid-cols-1 gap-5 [perspective:1400px] md:grid-cols-2 md:gap-6">
           {projects.map((project, i) => (
             <motion.article initial={{ opacity: 0, x: i % 2 === 0 ? -70 : 70, y: 45, rotateY: i % 2 === 0 ? 7 : -7 }} whileInView={{ opacity: 1, x: 0, y: 0, rotateY: 0 }} viewport={{ once: true, margin: "-90px" }} whileHover={{ y: -10 }} transition={{ duration: .85, delay: (i % 2) * .08, ease: [0.25, 0.1, 0.25, 1] }} key={project.title} className="project-card group relative overflow-hidden rounded-3xl border border-stroke bg-surface shadow-2xl shadow-black/0 transition-shadow duration-500 hover:shadow-black/50">
@@ -370,7 +385,7 @@ function Experience() {
   return (
     <section id="experience" className="bg-bg py-20 md:py-28">
       <div className="mx-auto max-w-[1200px] px-6 md:px-10 lg:px-16">
-        <SectionHeader eyebrow="Professional experience" first="Building" italic="in production" description="Hands-on engineering across deployable AI, full-stack products, automation, and computer vision." action="Dubai, UAE" />
+        <SectionHeader eyebrow="Professional experience" first="Building" italic="in production" description="Hands-on engineering across deployable AI, full-stack products, automation, and computer vision." action="Download CV" download />
         <div className="space-y-5">
           {experience.map((item, i) => (
             <motion.article key={item.company} initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .6, delay: i * .08 }} className="grid gap-6 rounded-3xl border border-stroke bg-surface/40 p-6 md:grid-cols-[.75fr_1.5fr] md:p-8">
@@ -480,7 +495,7 @@ function Footer() {
             <a href="mailto:taherfarg50@gmail.com" className="gradient-border inline-flex rounded-full bg-bg/70 px-8 py-4 text-sm ring-1 ring-white/15 transition hover:scale-105">Send an email <ArrowUpRight className="ml-3 h-4 w-4" /></a>
           </div>
           <div className="mt-24 flex flex-col items-center justify-between gap-5 border-t border-white/10 py-8 text-[10px] uppercase tracking-[.2em] text-white/50 sm:flex-row">
-            <div className="flex flex-wrap justify-center gap-5"><a href="https://taherfarg.com" className="transition hover:text-white">Portfolio</a><a href="https://wa.me/971547224740" target="_blank" rel="noreferrer" className="transition hover:text-white">WhatsApp</a><a href="mailto:taherfarg50@gmail.com" className="transition hover:text-white">Email</a><a href="tel:+971547224740" className="transition hover:text-white">Phone</a></div>
+            <div className="flex flex-wrap justify-center gap-5"><a href="https://taherfarg.com" className="transition hover:text-white">Portfolio</a><a href="https://wa.me/971547224740" target="_blank" rel="noreferrer" className="transition hover:text-white">WhatsApp</a><a href="mailto:taherfarg50@gmail.com" className="transition hover:text-white">Email</a><a href="tel:+971547224740" className="transition hover:text-white">Phone</a><a href="https://www.linkedin.com/in/taher-farg-ai10" target="_blank" rel="noreferrer" className="transition hover:text-white">LinkedIn</a><a href={CV_URL} download={CV_FILENAME} className="transition hover:text-white">CV</a></div>
             <div className="flex items-center gap-3"><span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" /><span className="relative h-2 w-2 rounded-full bg-emerald-500" /></span>Dubai · Open to AI opportunities</div>
           </div>
         </div>
